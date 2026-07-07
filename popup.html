@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" class="popup-page">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Juris Digital GeoSwitch</title>
+    <link rel="stylesheet" href="css/app.css">
+  </head>
+  <body class="popup">
+    <main class="shell popup-shell">
+      <header class="brand-bar">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="assets/juris-digital-logo-dark.svg" alt="Juris Digital">
+          <h1>GeoSwitch</h1>
+        </div>
+        <span class="mode-pill" id="contextBadge">Loading</span>
+      </header>
+
+      <section class="status-panel">
+        <label class="toggle">
+          <input type="checkbox" id="enabled">
+          <span></span>
+        </label>
+        <div>
+          <strong id="statusTitle">Loading</strong>
+          <small id="statusDetail">Preparing local SEO profile</small>
+        </div>
+      </section>
+
+      <section class="tool-panel">
+        <label for="savedLocation">Saved presets</label>
+        <select id="savedLocation"></select>
+      </section>
+
+      <section class="tool-panel">
+        <div class="field-row">
+          <label for="locationSearch">Find market</label>
+          <button type="button" class="text-button" id="saveLocation">Save</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="locationSearch" autocomplete="off" placeholder="Search any city worldwide">
+          <button type="button" id="lookupLocation">Find</button>
+        </div>
+        <div class="suggestions" id="suggestions" hidden></div>
+      </section>
+
+      <section class="tool-panel">
+        <label for="searchQuery">Search</label>
+        <textarea id="searchQuery" rows="2" placeholder="personal injury lawyer"></textarea>
+        <div class="button-row">
+          <button type="button" class="primary" id="openSearch">Open</button>
+          <button type="button" id="copySearchUrl">Copy URL</button>
+          <button type="button" id="clearCookies">Clear UULE</button>
+        </div>
+      </section>
+
+      <details class="advanced-panel">
+        <summary>Advanced market fields</summary>
+        <section class="grid-panel two-col">
+          <label>
+            <span>Market name</span>
+            <input type="text" id="marketName" placeholder="San Jose, CA">
+          </label>
+          <label>
+            <span>Google domain</span>
+            <select id="googleDomain"></select>
+          </label>
+          <label>
+            <span>Latitude</span>
+            <input type="number" id="latitude" step="0.00001">
+          </label>
+          <label>
+            <span>Longitude</span>
+            <input type="number" id="longitude" step="0.00001">
+          </label>
+          <label>
+            <span>HL</span>
+            <input type="text" id="hl" maxlength="12" placeholder="en">
+          </label>
+          <label>
+            <span>GL</span>
+            <input type="text" id="gl" maxlength="2" placeholder="US">
+          </label>
+          <button type="button" class="primary wide" id="applyMarket">Apply market</button>
+        </section>
+      </details>
+
+      <footer class="footer-row">
+        <span id="incognitoStatus">Incognito check pending</span>
+        <div>
+          <button type="button" class="icon-button" id="openOptions" title="Options" aria-label="Options">Settings</button>
+          <button type="button" class="icon-button" id="openDetails" title="Extension details" aria-label="Extension details">Details</button>
+        </div>
+      </footer>
+
+      <p class="toast" id="toast" hidden></p>
+    </main>
+    <script type="module" src="js/popup.js"></script>
+  </body>
+</html>

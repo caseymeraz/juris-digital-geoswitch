@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Juris Digital GeoSwitch Options</title>
+    <link rel="stylesheet" href="css/app.css">
+  </head>
+  <body>
+    <main class="shell options-shell">
+      <header class="brand-bar">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="assets/juris-digital-logo-dark.svg" alt="Juris Digital">
+          <h1>GeoSwitch Options</h1>
+        </div>
+        <span class="mode-pill" id="contextBadge">Options</span>
+      </header>
+
+      <section class="settings-layout">
+        <div class="settings-panel">
+          <h2>Preferences</h2>
+          <div class="grid-panel two-col flat">
+            <label>
+              <span>Default domain</span>
+              <select id="defaultGoogleDomain"></select>
+            </label>
+            <label>
+              <span>Results</span>
+              <input type="number" id="resultsPerPage" min="10" max="100" step="10">
+            </label>
+            <label>
+              <span>Recent menu</span>
+              <input type="number" id="recentLimit" min="1" max="20">
+            </label>
+            <label>
+              <span>Max markets</span>
+              <input type="number" id="maxLocations" min="10" max="300">
+            </label>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="clearCookiesOnSwitch">
+            <span>Clear UULE cookies on market switch</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="pwsOff">
+            <span>Use pws=0 in generated search URLs</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="includeMapsRequests">
+            <span>Apply headers to maps.google.com</span>
+          </label>
+          <div class="field-row">
+            <label for="consentCookie">Google consent cookie</label>
+            <button type="button" class="text-button" id="setConsentCookie">Set</button>
+          </div>
+          <input type="text" id="consentCookie" placeholder="YES+US.en+V14+BX">
+          <div class="button-row">
+            <button type="button" class="primary" id="savePreferences">Save preferences</button>
+            <button type="button" id="openDetails">Extension details</button>
+          </div>
+        </div>
+
+        <div class="settings-panel">
+          <h2>Data</h2>
+          <div class="button-row">
+            <button type="button" id="exportData">Export JSON</button>
+            <label class="file-button">
+              Import JSON
+              <input type="file" id="importData" accept="application/json">
+            </label>
+            <button type="button" id="resetMarkets">Reset presets</button>
+          </div>
+          <textarea id="jsonPreview" rows="8" spellcheck="false"></textarea>
+        </div>
+      </section>
+
+      <section class="settings-panel">
+        <div class="field-row">
+          <h2>Saved markets</h2>
+          <span id="marketCount">0 markets</span>
+        </div>
+        <div class="market-table" id="marketTable"></div>
+      </section>
+
+      <p class="toast" id="toast" hidden></p>
+    </main>
+    <script type="module" src="js/options.js"></script>
+  </body>
+</html>

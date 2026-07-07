@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Juris Digital GeoSwitch",
+  "short_name": "JD Geo",
+  "description": "Juris Digital local SEO location switcher for Google Search.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "incognito": "split",
+  "action": {
+    "default_title": "Juris Digital GeoSwitch",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "js/background.js",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "permissions": [
+    "contextMenus",
+    "cookies",
+    "declarativeNetRequestWithHostAccess",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://google.com/*",
+    "https://www.google.com/*",
+    "https://maps.google.com/*",
+    "https://google.co.uk/*",
+    "https://www.google.co.uk/*",
+    "https://google.ca/*",
+    "https://www.google.ca/*",
+    "https://google.com.au/*",
+    "https://www.google.com.au/*",
+    "https://google.co.in/*",
+    "https://www.google.co.in/*",
+    "https://google.de/*",
+    "https://www.google.de/*",
+    "https://google.es/*",
+    "https://www.google.es/*",
+    "https://google.fr/*",
+    "https://www.google.fr/*",
+    "https://google.ie/*",
+    "https://www.google.ie/*",
+    "https://photon.komoot.io/*"
+  ]
+}
